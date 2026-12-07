@@ -7,5 +7,5 @@ Note: This model assumes constant interest rates, constant rate of improvements,
 
 This model also assumes constant annuities; it could consider flexible annuities, but would require changing NPV/EPV calculation formula.
 
-This model is able to consider cause-specific mortality, such as gender, smoking, and health status, by inputting mortality data into the model.
+This model is able to consider case-specific mortality, such as gender, smoking, and health status, by inputting mortality data into the model.
 This does require you to have the data, though.
