@@ -43,8 +43,6 @@ AdMortR
 
 neg=1-AdMortR
 #This is the vector c(1-q71r71,1-q72r72^2,....,1-q101r101^31)
-if (n==1) NULL else neg[(age+1):(age+n-1)]
-#This indexes c(1-q71r71,....,1-q(70+n)r(70+n)^n), NULL if n=1
 
 PMF=1 #initialise
 for (n in 1:length(AdMortR)) {
