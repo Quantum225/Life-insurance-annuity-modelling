@@ -90,7 +90,7 @@ ExEx=mean(Gen)
 #Annuity Calculation~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 i=0.05
-v=1/(1-i)
+v=1/(1+i)
 DR=1
 for (n in 1:length(AdMortR)) {
   DR[n]=v^n
