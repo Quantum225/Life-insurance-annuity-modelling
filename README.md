@@ -1,11 +1,24 @@
-#Life Insurance Premium Modelling
+# Life Insurance Premium Modelling
 
-Considers current age, mortality rate, and rates of improvement of mortality to calculate the distribution of life expectancies, using both a deterministic and simulation approach.
-Then, using this data, visualise the distribution, obtain other data such as mean and quantiles, and calculate for an assumed constant interest rate, i, a fair annuity using both an NPV and EPV approach.
+A quantitative actuarial and probabilistic modelling project in R comparing **exact closed-form discrete survival distributions** against **Monte Carlo simulations** to price life annuities and life insurance policies.
 
-Note: This model assumes constant interest rates, constant rate of improvements, only considers discrete ages in years, no months or days, and doesn't take into account selective mortality and ultimate mortality, you would be able to input them in the model, but you would have to do so for each age.
+## Mathematical Overview
+Given age-specific annual mortality rates $q_x$ (sourced from ONS 2021–2023 UK male life tables) and age-dependent mortality improvement factors $r_x$, the model constructs the discrete probability mass function (PMF) and cumulative distribution function (CDF) of residual lifetime $T_x$:
 
-This model also assumes constant annuities; it could consider flexible annuities, but would require changing NPV/EPV calculation formula.
+$$\mathbb{P}(T_x = n) = \tilde{q}_{x+n-1} \prod_{k=0}^{n-2} (1 - \tilde{q}_{x+k})$$
 
-This model is able to consider cause-specific mortality, such as gender, smoking, and health status, by inputting mortality data into the model.
-This does require you to have the data, though.
+where $\tilde{q}_{x+k}$ denotes the improvement-adjusted mortality rate. Using both the exact distribution and large-scale Bernoulli sequence simulations, the scripts compute:
+- **Residual life expectancy** $\mathbb{E}[T_x]$ and upper tail quantiles (e.g., 95th percentile survival horizon).
+- **Actuarial present value pricing:** Comparing break-even premiums under an Expected Present Value ($\text{EPV}$) formulation against a deterministic Net Present Value ($\text{NPV} = 0$) benchmark at effective annual interest rate $i$.
+- **Empirical convergence:** Demonstrating agreement between simulated survival histograms and closed-form PMFs as sample size increases (Law of Large Numbers).
+
+## Repository Structure
+- `Life_premiums2vdet.R` — **Deterministic model:** Computes exact survival PMF/CDF, expected lifetime, quantiles, and EPV vs. NPV annuity premiums with mortality improvement adjustments.
+- `Life_premiums2vsim.R` — **Monte Carlo model:** Simulates $N$ individual survival trajectories via sequential Bernoulli trials to estimate empirical PMF/CDF, quantiles, and policy pricing.
+- `demos/Life_premiums.R` — Early baseline comparison across all ages $0\text{–}101$ verifying convergence between deterministic and simulated expected lifetimes.
+- `demos/Life_capital.R` — Exploratory nested simulation evaluating worst-case (earliest-death) order statistics across repeated trials for tail-risk / capital intuition.
+
+## Model Assumptions & Limitations
+- Uses discrete annual time steps (ages $0\text{–}101$, with terminal mortality $q_{101} = 1$).
+- Assumes a constant effective annual interest rate $i$ and deterministic mortality improvement schedules.
+- Uses aggregate population mortality rates without select/ultimate underwriting adjustments, though alternative risk-specific mortality vectors can be substituted directly into `MortR`.
